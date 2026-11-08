@@ -12,3 +12,6 @@ vendor/
 # Local preview output
 _preview/out/
 _preview/preview-includes/
+
+# Local Claude Code preview config
+.claude/
