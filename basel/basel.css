@@ -12,17 +12,20 @@ html[data-lang="zh-CN"] .basel [lang="zh-CN"] { display: revert; }
   -webkit-font-smoothing: antialiased;
   --b-green: #167153;
   --b-green-soft: #e3f1ea;
+  --b-ink: #20332e;          /* the original article's ink colour */
+  --b-serif: "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   max-width: 820px;
 }
 @media (prefers-color-scheme: dark) {
-  .basel { --b-green: #5cc69c; --b-green-soft: #18302a; }
+  .basel { --b-green: #5cc69c; --b-green-soft: #18302a; --b-ink: #e6edf3; }
 }
 
 /* ---------- Hero ---------- */
 .basel-hero { margin: 0.5rem 0 1.5rem; }
 .basel-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 0.6rem; }
 .basel-eyebrow { color: var(--b-green); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.basel-hero h1 { margin: 0.4rem 0 1rem; color: var(--heading); font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, serif; font-size: clamp(2.4rem, 6.5vw, 4.2rem); font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; }
+.basel-hero h1 { margin: 0.4rem 0 1.1rem; color: var(--b-ink); font-family: var(--b-serif); font-size: clamp(2.6rem, 7vw, 4.75rem); font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; }
+.basel-hero h1:lang(en) { letter-spacing: 0.005em; }
 .basel-intro { margin: 0 0 0.6rem; color: var(--muted); font-size: 1.15rem; line-height: 1.8; max-width: 36em; }
 .basel-meta { margin: 0 0 1.4rem; color: var(--muted); font-size: 0.85rem; }
 
@@ -58,7 +61,7 @@ html[data-lang="zh-CN"] .basel [lang="zh-CN"] { display: revert; }
 @media (min-width: 960px) {
   html body:has(.basel) .wrapper { max-width: 1120px; }
   .basel { max-width: none; }
-  .basel-hero { max-width: 900px; }
+  .basel-hero { max-width: 1000px; }
   .basel-layout { display: grid; grid-template-columns: 175px minmax(0, 740px); gap: 55px; }
   .basel-side { display: block; align-self: start; position: sticky; top: 84px; padding-top: 6px; font-size: 0.9rem; }
   .side-title { margin-bottom: 14px; color: var(--muted); }
@@ -74,14 +77,14 @@ html[data-lang="zh-CN"] .basel [lang="zh-CN"] { display: revert; }
 
 /* ---------- Article ---------- */
 .basel-article section { margin-bottom: 3.6rem; scroll-margin-top: 70px; }
-.basel-article h2 { margin: 0 0 1.4rem; color: var(--heading); font-size: 1.7rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.03em; }
+.basel-article h2 { margin: 0 0 1.4rem; color: var(--b-ink); font-size: 1.7rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.03em; }
 .basel-article h2::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 10px; border-radius: 2px; background: var(--b-green); }
-.basel-article section > div > p, .basel-article .closing > div > p { margin: 0 0 1.3rem; font-size: 1.125rem; line-height: 1.95; }
+.basel-article section > div > p, .basel-article .closing > div > p { margin: 0 0 1.3rem; color: var(--b-ink); font-size: 1.125rem; line-height: 1.95; }
 .basel-article .refrain { margin: 1.4rem 0 0; color: var(--b-green); font-size: 1rem; font-weight: 500; letter-spacing: 0.02em; }
 .refrain::before { content: "— "; }
 
 .closing { margin-top: 1rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-.basel-article .closing .closing-line { margin-top: 1.2rem; padding: 18px 22px; border-left: 4px solid var(--b-green); border-radius: 0 var(--radius) var(--radius) 0; background: var(--b-green-soft); color: var(--heading); font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, serif; font-size: 1.45rem; line-height: 1.9; }
+.basel-article .closing .closing-line { margin-top: 1.2rem; padding: 18px 22px; border-left: 4px solid var(--b-green); border-radius: 0 var(--radius) var(--radius) 0; background: var(--b-green-soft); color: var(--b-ink); font-family: var(--b-serif); font-size: 1.45rem; line-height: 1.9; }
 
 .sources { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.88rem; }
 .sources summary { padding: 6px 0; color: var(--b-green); font-weight: 700; }
