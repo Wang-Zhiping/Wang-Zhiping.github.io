@@ -118,6 +118,8 @@ html[data-lang="fr"] .basel [lang="fr"] { display: revert; }
 .hbar-fill { position: absolute; top: 0; bottom: 0; left: var(--a, 0%); width: calc(var(--v) - var(--a, 0%)); border-radius: 3px; background: var(--blue); }
 .hbar-row.hot .hbar-fill { background: var(--green); }
 .hbar-row.hot .hbar-name, .hbar-row.hot .hbar-val { font-weight: 800; color: var(--green); }
+.hbar-row.bad .hbar-fill { background: #c8372d; }
+.hbar-row.bad .hbar-name, .hbar-row.bad .hbar-val, .hbar-row.bad .hbar-note { font-weight: 800; color: #b3261e; }
 .hbar-fill.ch { background: var(--green); }
 .hbar-fill.fr { background: var(--blue); }
 .hbar-fill.de { background: var(--rust); }
