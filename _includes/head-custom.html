@@ -3,6 +3,7 @@
   - Liquid check: GitHub Pages builds with JEKYLL_ENV=production; local previews do not.
   - Browser check: even a production build opened on localhost or a file:// URL sends nothing.
 {% endcomment %}
+{% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 {% if site.google_analytics_id and jekyll.environment == "production" %}
 <script>
   if (location.hostname === "wang-zhiping.github.io") {

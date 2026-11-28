@@ -8,7 +8,7 @@ description: PhD student in the Doctoral Program in Photonics at EPFL (LAPD), wo
 
 I work in the [Laboratory of Applied Photonics Devices (LAPD)](https://www.epfl.ch/labs/lapd/) with Prof. Christophe Moser, in the [Doctoral Program in Photonics (EDPO)](https://www.epfl.ch/education/phd/edpo-photonics/). My research combines Fourier ptychographic microscopy, quantitative phase imaging, and inverse reconstruction to monitor tomographic volumetric additive manufacturing (TVAM) and holographic fabrication in situ.
 
-Before EPFL, I studied Physics at Lanzhou University and completed the MSc in Physics of Life at the [Biozentrum, University of Basel](https://www.biozentrum.unibas.ch), as the program's [first graduate](https://www.biozentrum.unibas.ch/education/degree-programms/msc-in-physics-of-life/interview-zhiping-wang). Along the way I worked on cryo-electron tomography reconstruction, 3D behavioural imaging of *Drosophila*, and wide-field Fourier ptychography at the Chinese Academy of Sciences.
+Before EPFL, I studied Physics at Lanzhou University and completed the MSc in Physics of Life at the [Biozentrum, University of Basel](https://www.biozentrum.unibas.ch), as the program's [first graduate](https://www.biozentrum.unibas.ch/education/degree-programms/msc-in-physics-of-life/interview-zhiping-wang)<a class="egg" href="/basel/">.</a> Along the way I worked on cryo-electron tomography reconstruction, 3D behavioural imaging of *Drosophila*, and wide-field Fourier ptychography at the Chinese Academy of Sciences.
 
 ## Research Highlights {#research}
 

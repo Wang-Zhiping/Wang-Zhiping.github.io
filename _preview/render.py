@@ -61,7 +61,7 @@ css = sass.compile(string=scss, include_paths=[str(repo / "_sass")], output_styl
 (out / "assets/css/style.css").write_text(css)
 
 # static assets
-for d in ["assets/img", "assets/fonts", "assets/video", "CV", "publications", "hiking&photos"]:
+for d in ["assets/img", "assets/fonts", "assets/video", "assets/js", "basel", "CV", "publications", "hiking&photos"]:
     src = repo / d
     for p in src.rglob("*"):
         if p.is_file() and p.suffix.lower() not in (".md", ".scss"):
@@ -75,11 +75,11 @@ layout = env.from_string(layout_src)
 
 md = markdown.Markdown(extensions=["extra", "attr_list", "sane_lists"])
 
-pages = ["index.md", "research.md", "publications/publication.md", "hiking&photos/readme2.md", "404.md"]
+pages = ["index.md", "research.md", "publications/publication.md", "hiking&photos/readme2.md", "basel/index.html", "404.md"]
 for rel in pages:
     fm, body = front_matter((repo / rel).read_text())
     md.reset()
-    html = md.convert(body)
+    html = body if rel.endswith(".html") else md.convert(body)
     url = "/" + rel.replace("index.md", "").replace(".md", ".html")
     page = dict(fm)
     page["url"] = url

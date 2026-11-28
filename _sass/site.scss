@@ -586,6 +586,9 @@ h2 .more { float: right; margin-top: 0.35em; font-size: 0.82rem; font-weight: 60
 .glance ul { padding-left: 1.1em; font-size: 0.93rem; }
 .glance li { margin-bottom: 0.25em; }
 
+/* Hidden page: the full stop after "first graduate" on the home page links to /basel/. */
+a.egg, a.egg:hover, a.egg:focus { color: inherit; text-decoration: none; }
+
 @media (min-width: 560px) {
   .cards { grid-template-columns: 1fr 1fr; }
 }
