@@ -4,10 +4,7 @@
 .basel [lang] { display: none; }
 html:not([data-lang]) .basel [lang="en"],
 html[data-lang="en"] .basel [lang="en"],
-html[data-lang="zh-CN"] .basel [lang="zh-CN"],
-html[data-lang="de"] .basel [lang="de"],
-html[data-lang="it"] .basel [lang="it"],
-html[data-lang="fr"] .basel [lang="fr"] { display: revert; }
+html[data-lang="zh-CN"] .basel [lang="zh-CN"] { display: revert; }
 /* Never set `display` on an element that carries a lang attribute below: it would beat the hiding rule. */
 
 .basel {
@@ -260,3 +257,28 @@ html[data-lang="fr"] .basel [lang="fr"] { display: revert; }
 .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 540px; object-fit: cover; object-position: 50% 18%; border-radius: 14px; }
 .hero-photo figcaption { margin-top: 6px; color: var(--muted); font-size: 0.72rem; text-align: right; }
 
+
+/* ---------- Rail map ---------- */
+.rail-map svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.rail-map.map-failed { display: none; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: 0.82rem; color: var(--c-muted); }
+.map-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; vertical-align: -2px; opacity: 0.85; }
+.circle-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.circle-cards div { padding: 10px 12px; border-top: 4px solid; border-radius: 8px; background: #fff; }
+.circle-cards b { display: block; font-size: 1rem; font-weight: 800; }
+.circle-cards span { color: var(--c-muted); font-size: 0.74rem; line-height: 1.35; }
+
+/* Dijon comparison */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vs > div { padding: 16px; border-radius: 10px; background: #fff; }
+.vs .from { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
+.vs .big { margin-top: 6px; font-size: 2.6rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.vs .big small { font-size: 1.1rem; font-weight: 600; }
+.vs .good .big { color: var(--green); }
+.vs .bad .big { color: #b3261e; }
+.vs ul { margin: 10px 0 0; padding-left: 1.1em; font-size: 0.82rem; color: var(--ink); }
+
+@media (max-width: 640px) {
+  .circle-cards { grid-template-columns: repeat(2, 1fr); }
+  .vs { grid-template-columns: 1fr; }
+}

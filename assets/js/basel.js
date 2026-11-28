@@ -4,10 +4,7 @@
   // ---------------------------------------------------------------- Language
   var titles = {
     "en": "Basel, the Greatest City",
-    "zh-CN": "最伟大的城市 Basel",
-    "de": "Basel, die grossartigste Stadt",
-    "it": "Basilea, la città più grandiosa",
-    "fr": "Bâle, la plus grandiose des villes"
+    "zh-CN": "最伟大的城市 Basel"
   };
   var siteName = document.title.split(" | ").slice(1).join(" | ");
   var buttons = document.querySelectorAll("[data-set-lang]");
@@ -76,6 +73,17 @@
   // ---------------------------------------------------------------- Intro
   // The intro is always in English, whatever language the page is set to.
   var INTRO = { skip: "Skip ›", ch: "Switzerland", chSub: "In the heart of Europe", basel: "Basel", baselSub: "Where Switzerland, France and Germany meet", roche: "Roche Tower · 205 m", rocheSub: "Switzerland's tallest building", city: "47.56° N · 7.59° E · on the Rhine" };
+  // World map data, shared by the intro and the rail map (fetched once).
+  var atlasPromise = null;
+  function loadAtlas() {
+    if (!atlasPromise) {
+      atlasPromise = fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(function (r) {
+        if (!r.ok) throw new Error("atlas " + r.status);
+        return r.json();
+      });
+    }
+    return atlasPromise;
+  }
   var BASEL = [7.5886, 47.5596];
   var SWISS_CENTER = [8.23, 46.8];
   var START = [105, 30];
@@ -135,8 +143,7 @@
     // If the map data is slow, go straight to the skyline.
     later(function () { if (stage === "wait") skylineStage(); }, 3500);
 
-    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
-      .then(function (r) { return r.json(); })
+    loadAtlas()
       .then(function (topo) { if (stage === "wait" && !done) globeStage(topo); })
       .catch(function () { skylineStage(); });
 
@@ -224,4 +231,94 @@
     }
   }
   runIntro();
+
+  // ---------------------------------------------------------------- Rail map
+  // Cities reachable from Basel by train within 1, 2, 3 and 4 hours, drawn as coloured zones.
+  function drawRailMap() {
+    var host = document.getElementById("rail-map");
+    var dataEl = document.getElementById("rail-data");
+    if (!host || !dataEl || !window.d3 || !window.topojson || !window.fetch) return;
+    var data = JSON.parse(dataEl.textContent);
+    var BANDS = [
+      { h: 4, color: "#8a6fb8" },
+      { h: 3, color: "#d9973a" },
+      { h: 2, color: "#3f86b5" },
+      { h: 1, color: "#167153" }
+    ];
+    function band(min) { return min <= 60 ? 1 : min <= 120 ? 2 : min <= 180 ? 3 : 4; }
+    function colorOf(min) { var b = band(min); return BANDS.filter(function (x) { return x.h === b; })[0].color; }
+    function fmt(min) { var h = Math.floor(min / 60), m = min % 60; return h ? h + " h " + (m < 10 ? "0" : "") + m : m + " min"; }
+
+    loadAtlas().then(function (topo) {
+      var W = 800, H = 640;
+      var countries = topojson.feature(topo, topo.objects.countries);
+      var borders = topojson.mesh(topo, topo.objects.countries, function (a, b) { return a !== b; });
+      var proj = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], {
+        type: "MultiPoint", coordinates: [[data.extent[0], data.extent[1]], [data.extent[2], data.extent[3]]]
+      });
+      var path = d3.geoPath(proj);
+
+      var svg = d3.select(host).append("svg")
+        .attr("viewBox", "0 0 " + W + " " + H)
+        .attr("role", "img")
+        .attr("aria-label", "Map of cities reachable by train from Basel within one to four hours");
+      svg.append("defs").append("clipPath").attr("id", "rail-clip")
+        .append("rect").attr("width", W).attr("height", H).attr("rx", 10);
+      var g = svg.append("g").attr("clip-path", "url(#rail-clip)");
+      g.append("rect").attr("width", W).attr("height", H).attr("fill", "#dfeaf2");
+      g.append("path").datum(countries).attr("d", path).attr("fill", "#f6f8f4");
+      g.append("path").datum(borders).attr("d", path).attr("fill", "none").attr("stroke", "#a8b5ae").attr("stroke-width", 1).attr("stroke-dasharray", "4 3");
+
+      // Zones: rounded hull around Basel and every city within each band (outer bands first).
+      var basel = proj([data.basel.lon, data.basel.lat]);
+      BANDS.forEach(function (b) {
+        var pts = [];
+        function ring(p, r) { for (var a = 0; a < 16; a++) pts.push([p[0] + r * Math.cos(a * Math.PI / 8), p[1] + r * Math.sin(a * Math.PI / 8)]); }
+        ring(basel, 26);
+        data.cities.forEach(function (c) { if (band(c.min) <= b.h) ring(proj([c.lon, c.lat]), 22); });
+        var hull = d3.polygonHull(pts);
+        if (!hull) return;
+        g.append("path")
+          .attr("d", d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5))(hull))
+          .attr("fill", b.color).attr("fill-opacity", 0.2)
+          .attr("stroke", b.color).attr("stroke-width", 1.5).attr("stroke-opacity", 0.55);
+      });
+
+      // Comparison routes to Dijon.
+      if (data.compare) {
+        data.compare.forEach(function (r) {
+          var a = proj([r.from.lon, r.from.lat]), d = proj([r.to.lon, r.to.lat]);
+          g.append("path")
+            .attr("d", "M" + a + "Q" + ((a[0] + d[0]) / 2) + "," + (Math.min(a[1], d[1]) - 40) + " " + d)
+            .attr("fill", "none").attr("stroke", r.color).attr("stroke-width", 4.5)
+            .attr("stroke-dasharray", r.dash ? "7 5" : null).attr("stroke-linecap", "round");
+        });
+      }
+
+      // Cities.
+      var labels = g.append("g").attr("font-family", "Inter, Arial, sans-serif");
+      data.cities.forEach(function (c) {
+        var p = proj([c.lon, c.lat]);
+        var col = colorOf(c.min);
+        if (c.hl) labels.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 13).attr("fill", "none").attr("stroke", col).attr("stroke-width", 3);
+        labels.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", c.hl ? 8 : 5.5).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.5);
+        var dx = c.dx != null ? c.dx : 9, anchor = dx < 0 ? "end" : "start";
+        var t = labels.append("text").attr("x", p[0] + dx).attr("y", p[1] + (c.dy || 4))
+          .attr("text-anchor", anchor)
+          .attr("font-size", c.hl ? 22 : 15.5).attr("font-weight", c.hl ? 800 : 600)
+          .attr("fill", c.hl ? "#13241f" : "#33443d")
+          .attr("paint-order", "stroke").attr("stroke", "#ffffff").attr("stroke-width", 4).attr("stroke-linejoin", "round");
+        t.append("tspan").text(c.name);
+        t.append("tspan").attr("dx", 5).attr("font-weight", 600).attr("font-size", c.hl ? 16 : 12.5).attr("fill", col).text(fmt(c.min));
+      });
+
+      // Basel.
+      labels.append("circle").attr("cx", basel[0]).attr("cy", basel[1]).attr("r", 11).attr("fill", "#d52b1e").attr("stroke", "#fff").attr("stroke-width", 3);
+      labels.append("text").attr("x", basel[0] - 16).attr("y", basel[1] + 30).attr("text-anchor", "end")
+        .attr("font-size", 30).attr("font-weight", 900).attr("fill", "#d52b1e")
+        .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 5).attr("stroke-linejoin", "round")
+        .text("Basel");
+    }).catch(function () { host.classList.add("map-failed"); });
+  }
+  drawRailMap();
 })();
