@@ -86,7 +86,7 @@
   }
   var BASEL = [7.5886, 47.5596];
   var SWISS_CENTER = [8.23, 46.8];
-  var START = [105, 30];
+  var EUROPE = [9, 48.5];
 
   function runIntro() {
     var el = document.getElementById("basel-intro");
@@ -166,7 +166,7 @@
       var grat = d3.geoGraticule10();
       var proj = d3.geoOrthographic().clipAngle(90).precision(0.4);
       var path = d3.geoPath(proj, ctx);
-      var spin = d3.geoInterpolate(START, SWISS_CENTER);
+      var glide = d3.geoInterpolate(EUROPE, SWISS_CENTER);
       var ease = d3.easeCubicInOut;
 
       function draw(center, scale, swissAlpha, pinT) {
@@ -205,25 +205,28 @@
         }
       }
 
-      // Timeline (ms): spin 0–4500, zoom to Switzerland 4500–7500, Basel pin 7500–10200, then the photo.
-      var R0 = Math.min(innerWidth, innerHeight) * 0.42;
+      // Timeline (ms): Europe 0–1800 (drawn once), zoom to Switzerland 1800–4800, Basel pin 4800–7300, then the photo.
+      var R0 = Math.min(innerWidth, innerHeight) * 1.1;  // close enough that Europe fills the screen
       var R1 = Math.min(innerWidth, innerHeight) * 0.75 / 0.055;
-      var t0 = performance.now();
-      later(function () { caption(t.ch, t.chSub); }, 5900);
-      later(function () { caption(t.basel, t.baselSub); }, 7800);
-      later(skylineStage, 10200);
+      var t0 = performance.now(), drawnStatic = false;
+      later(function () { caption(t.ch, t.chSub); }, 3400);
+      later(function () { caption(t.basel, t.baselSub); }, 5000);
+      later(skylineStage, 7300);
 
       (function frame(now) {
         if (done || stage !== "globe") return;
         var ms = now - t0;
         var center, scale, swissAlpha = 0, pinT = 0;
-        if (ms < 4500) {
-          center = spin(ease(ms / 4500)); scale = R0;
-        } else if (ms < 7500) {
-          var z = ease((ms - 4500) / 3000);
-          center = SWISS_CENTER; scale = R0 * Math.pow(R1 / R0, z); swissAlpha = z;
+        if (ms < 1800) {
+          // Static view of Europe: draw it once, then just wait.
+          if (!drawnStatic) { draw(EUROPE, R0, 0, 0); drawnStatic = true; }
+          raf = requestAnimationFrame(frame);
+          return;
+        } else if (ms < 4800) {
+          var z = ease((ms - 1800) / 3000);
+          center = glide(z); scale = R0 * Math.pow(R1 / R0, z); swissAlpha = z;
         } else {
-          center = SWISS_CENTER; scale = R1; swissAlpha = 1; pinT = (ms - 7500) / 2700;
+          center = SWISS_CENTER; scale = R1; swissAlpha = 1; pinT = (ms - 4800) / 2500;
         }
         draw(center, scale, swissAlpha, pinT);
         raf = requestAnimationFrame(frame);
@@ -275,13 +278,22 @@
         var pts = [];
         function ring(p, r) { for (var a = 0; a < 16; a++) pts.push([p[0] + r * Math.cos(a * Math.PI / 8), p[1] + r * Math.sin(a * Math.PI / 8)]); }
         ring(basel, 26);
-        data.cities.forEach(function (c) { if (band(c.min) <= b.h) ring(proj([c.lon, c.lat]), 22); });
+        data.cities.forEach(function (c) { if (!c.nozone && band(c.min) <= b.h) ring(proj([c.lon, c.lat]), 22); });
         var hull = d3.polygonHull(pts);
         if (!hull) return;
         g.append("path")
           .attr("d", d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5))(hull))
           .attr("fill", b.color).attr("fill-opacity", 0.2)
           .attr("stroke", b.color).attr("stroke-width", 1.5).attr("stroke-opacity", 0.55);
+      });
+
+      // Rail routes into Italy (drawn under the cities).
+      (data.routes || []).forEach(function (r) {
+        var pts = r.coords.map(function (c) { return proj(c); });
+        g.append("path").attr("d", d3.line().curve(d3.curveCatmullRom.alpha(0.5))(pts))
+          .attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 8).attr("stroke-linecap", "round").attr("stroke-opacity", 0.8);
+        g.append("path").attr("d", d3.line().curve(d3.curveCatmullRom.alpha(0.5))(pts))
+          .attr("fill", "none").attr("stroke", r.color).attr("stroke-width", 4).attr("stroke-linecap", "round");
       });
 
       // Comparison routes to Dijon.
@@ -299,7 +311,7 @@
       var labels = g.append("g").attr("font-family", "Inter, Arial, sans-serif");
       data.cities.forEach(function (c) {
         var p = proj([c.lon, c.lat]);
-        var col = colorOf(c.min);
+        var col = c.nozone ? "#5b4a7a" : colorOf(c.min);
         if (c.hl) labels.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 13).attr("fill", "none").attr("stroke", col).attr("stroke-width", 3);
         labels.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", c.hl ? 8 : 5.5).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.5);
         var dx = c.dx != null ? c.dx : 9, anchor = dx < 0 ? "end" : "start";
@@ -310,6 +322,20 @@
           .attr("paint-order", "stroke").attr("stroke", "#ffffff").attr("stroke-width", 4).attr("stroke-linejoin", "round");
         t.append("tspan").text(c.name);
         t.append("tspan").attr("dx", 5).attr("font-weight", 600).attr("font-size", c.hl ? 16 : 12.5).attr("fill", col).text(fmt(c.min));
+      });
+
+      // Border crossings into Italy.
+      (data.gateways || []).forEach(function (gw) {
+        var p = proj([gw.lon, gw.lat]);
+        labels.append("rect").attr("x", p[0] - 7).attr("y", p[1] - 7).attr("width", 14).attr("height", 14)
+          .attr("transform", "rotate(45 " + p[0] + " " + p[1] + ")")
+          .attr("fill", gw.color).attr("stroke", "#fff").attr("stroke-width", 2);
+        var t = labels.append("text").attr("x", p[0] + (gw.dx || 12)).attr("y", p[1] + (gw.dy || 5))
+          .attr("text-anchor", (gw.dx || 12) < 0 ? "end" : "start")
+          .attr("font-size", 15).attr("font-weight", 800).attr("fill", gw.color)
+          .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 4).attr("stroke-linejoin", "round");
+        t.append("tspan").text(gw.name);
+        t.append("tspan").attr("x", p[0] + (gw.dx || 12)).attr("dy", 17).attr("font-size", 12.5).attr("font-weight", 600).text(gw.note);
       });
 
       // Basel.

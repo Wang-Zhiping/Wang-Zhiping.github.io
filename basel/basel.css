@@ -285,3 +285,4 @@ html[data-lang="zh-CN"] .basel [lang="zh-CN"] { display: revert; }
   .circle-cards { grid-template-columns: repeat(2, 1fr); }
   .vs { grid-template-columns: 1fr; }
 }
+.milan-dots { display: block; width: 100%; height: auto; margin: 4px 0 6px; font-family: Inter, Arial, sans-serif; }
