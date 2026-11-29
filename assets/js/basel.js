@@ -396,4 +396,65 @@
     }).catch(function () { host.classList.add("map-failed"); });
   }
   drawStoreMap();
+
+  // ---------------------------------------------------------------- Route map
+  function drawRouteMap() {
+    var host = document.getElementById("route-map");
+    var dataEl = document.getElementById("route-data");
+    if (!host || !dataEl || !window.d3 || !window.topojson || !window.fetch) return;
+    var routes = JSON.parse(dataEl.textContent);
+    var BSL = [7.53, 47.59];
+    loadAtlas().then(function (topo) {
+      var W = 800, H = 620;
+      var countries = topojson.feature(topo, topo.objects.countries);
+      var borders = topojson.mesh(topo, topo.objects.countries, function (a, b) { return a !== b; });
+      var onMap = routes.filter(function (r) { return r.lon > -30 && r.lon < 50 && r.lat > 22 && r.lat < 68; });
+      var proj = d3.geoAzimuthalEqualArea().rotate([-10, -48]);
+      proj.fitExtent([[30, 30], [W - 30, H - 30]], { type: "MultiPoint", coordinates: onMap.map(function (r) { return [r.lon, r.lat]; }).concat([BSL]) });
+      var path = d3.geoPath(proj);
+      var svg = d3.select(host).append("svg").attr("viewBox", "0 0 " + W + " " + H)
+        .attr("role", "img").attr("aria-label", "Map of direct flights from Basel");
+      svg.append("defs").append("clipPath").attr("id", "route-clip").append("rect").attr("width", W).attr("height", H).attr("rx", 10);
+      var g = svg.append("g").attr("clip-path", "url(#route-clip)");
+      g.append("rect").attr("width", W).attr("height", H).attr("fill", "#dfeaf2");
+      g.append("path").datum(countries).attr("d", path).attr("fill", "#f6f8f4");
+      g.append("path").datum(borders).attr("d", path).attr("fill", "none").attr("stroke", "#c3cec8").attr("stroke-width", 0.7);
+
+      function arc(r) { return path({ type: "LineString", coordinates: [BSL, [r.lon, r.lat]] }); }
+      var normal = onMap.filter(function (r) { return !r.u && !r.kef; });
+      var special = onMap.filter(function (r) { return r.u || r.kef; });
+      normal.forEach(function (r) {
+        g.append("path").attr("d", arc(r)).attr("fill", "none").attr("stroke", "#426b94").attr("stroke-width", 1.1).attr("stroke-opacity", 0.35);
+      });
+      normal.forEach(function (r) {
+        var p = proj([r.lon, r.lat]);
+        g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 2.6).attr("fill", "#426b94").attr("fill-opacity", 0.7);
+      });
+      special.forEach(function (r) {
+        var col = "#e0a019";
+        g.append("path").attr("d", arc(r)).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 6).attr("stroke-opacity", 0.8);
+        g.append("path").attr("d", arc(r)).attr("fill", "none").attr("stroke", col).attr("stroke-width", 3.2);
+      });
+      var labels = g.append("g").attr("font-family", "Inter, Arial, sans-serif");
+      special.forEach(function (r) {
+        var col = "#b97f0a";
+        var p = proj([r.lon, r.lat]);
+        labels.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", r.kef ? 7 : 5.5).attr("fill", "#e0a019").attr("stroke", "#fff").attr("stroke-width", 2);
+        // Hand-placed offsets so the Romanian cluster stays readable: [dx, dy].
+        var off = { "Bratislava": [-4, -10], "Timișoara": [-6, 20], "Sibiu": [0, 22, "middle"], "Târgu Mureș": [-4, -11], "Iași": [9, 4],
+                    "Bucharest–Băneasa": [9, 6], "Rimini": [9, 4], "Oran": [-9, 4], "Constantine": [9, 4] }[r.n] || [9, 4];
+        if (r.kef) off = [9, 4];
+        labels.append("text").attr("x", p[0] + off[0]).attr("y", p[1] + off[1]).attr("text-anchor", off[2] || (off[0] < 0 ? "end" : "start"))
+          .attr("font-size", r.kef ? 17 : 14).attr("font-weight", 800).attr("fill", col)
+          .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 4).attr("stroke-linejoin", "round")
+          .text(r.kef ? "Reykjavík · easyJet" : r.n);
+      });
+      var b = proj(BSL);
+      labels.append("circle").attr("cx", b[0]).attr("cy", b[1]).attr("r", 9).attr("fill", "#d52b1e").attr("stroke", "#fff").attr("stroke-width", 3);
+      labels.append("text").attr("x", b[0] - 12).attr("y", b[1] - 10).attr("text-anchor", "end")
+        .attr("font-size", 24).attr("font-weight", 900).attr("fill", "#d52b1e")
+        .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 5).attr("stroke-linejoin", "round").text("Basel");
+    }).catch(function () { host.classList.add("map-failed"); });
+  }
+  drawRouteMap();
 })();
