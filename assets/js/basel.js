@@ -347,4 +347,53 @@
     }).catch(function () { host.classList.add("map-failed"); });
   }
   drawRailMap();
+
+  // ---------------------------------------------------------------- Store map
+  function drawStoreMap() {
+    var host = document.getElementById("store-map");
+    var dataEl = document.getElementById("store-data");
+    if (!host || !dataEl || !window.d3 || !window.topojson || !window.fetch) return;
+    var data = JSON.parse(dataEl.textContent);
+    loadAtlas().then(function (topo) {
+      var W = 800, H = 520;
+      var countries = topojson.feature(topo, topo.objects.countries);
+      var ch = countries.features.filter(function (f) { return f.id === "756"; })[0];
+      var proj = d3.geoMercator().fitExtent([[24, 24], [W - 24, H - 24]], ch);
+      var path = d3.geoPath(proj);
+      var svg = d3.select(host).append("svg").attr("viewBox", "0 0 " + W + " " + H)
+        .attr("role", "img").attr("aria-label", "Map of KFC, Starbucks and Apple Store locations in Switzerland");
+      svg.append("defs").append("clipPath").attr("id", "store-clip").append("rect").attr("width", W).attr("height", H).attr("rx", 10);
+      var g = svg.append("g").attr("clip-path", "url(#store-clip)");
+      g.append("rect").attr("width", W).attr("height", H).attr("fill", "#e8eeea");
+      g.append("path").datum(countries).attr("d", path).attr("fill", "#f3f5f1").attr("stroke", "#c3cec8").attr("stroke-width", 1);
+      g.append("path").datum(ch).attr("d", path).attr("fill", "#ffffff").attr("stroke", "#8a9a92").attr("stroke-width", 1.5);
+
+      data.cities.forEach(function (c) {
+        var p = proj([c.lon, c.lat]);
+        if (c.all4) g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 30).attr("fill", "#167153").attr("fill-opacity", 0.1).attr("stroke", "#167153").attr("stroke-width", 2).attr("stroke-dasharray", "5 4");
+      });
+      data.starbucks.forEach(function (d) {
+        var p = proj([d[1], d[0]]);
+        g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 4.5).attr("fill", "#00704a").attr("fill-opacity", 0.75).attr("stroke", "#fff").attr("stroke-width", 1);
+      });
+      data.kfc.forEach(function (d) {
+        var p = proj([d[1], d[0]]);
+        g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 6).attr("fill", "#c8102e").attr("stroke", "#fff").attr("stroke-width", 1.5);
+      });
+      data.apple.forEach(function (d) {
+        var p = proj([d[1], d[0]]);
+        g.append("rect").attr("x", p[0] - 7).attr("y", p[1] - 7).attr("width", 14).attr("height", 14).attr("rx", 3)
+          .attr("fill", "#1d1d1f").attr("stroke", "#fff").attr("stroke-width", 2);
+      });
+      data.cities.forEach(function (c) {
+        var p = proj([c.lon, c.lat]);
+        g.append("text").attr("x", p[0]).attr("y", p[1] - (c.all4 ? 36 : 12)).attr("text-anchor", "middle")
+          .attr("font-family", "Inter, Arial, sans-serif").attr("font-size", c.all4 ? 19 : 14).attr("font-weight", c.all4 ? 800 : 600)
+          .attr("fill", c.all4 ? "#167153" : "#5f6d66")
+          .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 4).attr("stroke-linejoin", "round")
+          .text(c.all4 ? c.name + " ✓" : c.name);
+      });
+    }).catch(function () { host.classList.add("map-failed"); });
+  }
+  drawStoreMap();
 })();

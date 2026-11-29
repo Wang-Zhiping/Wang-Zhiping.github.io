@@ -143,34 +143,31 @@ hide_title: true
 
 
 <div lang="en">
-<p>Basel is small, but it never feels provincial. Chains that are everywhere in the rest of the world are surprisingly rare in Switzerland: the whole country has only about 14 KFCs, against some 185 McDonald's, and just four Apple Stores. Basel has both. Lausanne, for comparison, has no Apple Store at all.</p>
+<p>Basel is small, but it never feels provincial. Chains that are everywhere in the rest of the world are surprisingly rare in Switzerland: the whole country has only 17 KFCs, against some 185 McDonald's, about 54 Starbucks and just four Apple Stores. Only three Swiss cities have all four: Zurich, Geneva and Basel. Lausanne and Bern, for comparison, have no Apple Store at all.</p>
 </div>
 <div lang="zh-CN">
-<p>巴塞尔虽小，却一点也不像小地方。很多在全世界随处可见的连锁店，在瑞士其实很少见：全瑞士只有大约 14 家 KFC（麦当劳约 185 家），Apple Store 一共只有 4 家。巴塞尔两样都有。作为对比，洛桑一家 Apple Store 都没有。</p>
+<p>巴塞尔虽小，却一点也不像小地方。很多在全世界随处可见的连锁店，在瑞士其实很少见：全瑞士只有 17 家 KFC（麦当劳约 185 家），星巴克约 54 家，Apple Store 一共只有 4 家。四样都有的瑞士城市只有三个：苏黎世、日内瓦和巴塞尔。作为对比，洛桑和伯尔尼都没有 Apple Store。</p>
 </div>
 
 <figure class="figure" aria-label="Rare chain stores in Switzerland">
   <div class="figure-frame">
     <h3>Common everywhere, rare in Switzerland, right here in Basel</h3>
-    <p class="figure-sub">Number of stores in all of Switzerland</p>
-    <div class="hbar">
-      <div class="hbar-row"><span class="hbar-name">McDonald's <small>for scale</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:100%;background:#8a9a92"></span></span><span class="hbar-val">≈ 185</span></div>
-      <div class="hbar-row"><span class="hbar-name">Starbucks</span><span class="hbar-track"><span class="hbar-fill" style="--v:29.2%;background:#8a9a92"></span></span><span class="hbar-val">≈ 54</span></div>
-      <div class="hbar-row hot"><span class="hbar-name">KFC <small>one is in Basel</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:7.6%"></span></span><span class="hbar-val">≈ 14</span></div>
-      <div class="hbar-row hot"><span class="hbar-name">Apple Store <small>one is in Basel</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:2.2%"></span></span><span class="hbar-val">4</span></div>
-    </div>
+    <p class="figure-sub">Every KFC, Starbucks and Apple Store in Switzerland</p>
+    <div id="store-map" class="rail-map"></div>
+    <div class="map-legend"><span><i style="background:#c8102e;border-radius:50%"></i>KFC · 17</span><span><i style="background:#00704a;border-radius:50%"></i>Starbucks · ≈ 54</span><span><i style="background:#1d1d1f"></i>Apple Store · 4</span><span><i style="background:#8a9a92;border-radius:50%"></i>McDonald's · ≈ 185 (not shown)</span></div>
     <div class="rules">
-      <div><b>4</b><span>Apple Stores in Switzerland: Zurich, Wallisellen, Geneva and Basel. Lausanne has none.</span></div>
-      <div><b>≈ 14</b><span>KFCs in the whole country, about one for every 650,000 people</span></div>
-      <div><b>2 / 2</b><span>Basel has both</span></div>
+      <div><b>3</b><span>Swiss cities with all four (McDonald's, Starbucks, KFC, Apple): Zurich, Geneva and Basel</span></div>
+      <div><b>4</b><span>Apple Stores in Switzerland: Zurich, Wallisellen, Geneva, Basel. None in Lausanne or Bern.</span></div>
+      <div><b>17</b><span>KFCs in the whole country, about one for every 530,000 people</span></div>
     </div>
-    <p class="figure-punch">Only four Apple Stores in Switzerland, and one of them is on Freie Strasse.</p>
+    <p class="figure-punch">Only three Swiss cities have all four, and Basel is one of them.</p>
   </div>
   <figcaption>
-    <span lang="en">Store counts from OpenStreetMap, November 2026; approximate. Apple Store locations from Apple.</span>
-    <span lang="zh-CN">门店数来自 OpenStreetMap（2026 年 11 月），为约数；Apple Store 位置以 Apple 官方为准。</span>
+    <span lang="en">KFC: official restaurant list (kfc-suisse.ch), November 2026; Zurich's KFC is at the airport. Apple Stores: Apple. Starbucks and McDonald's: OpenStreetMap, approximate. Positions are approximate.</span>
+    <span lang="zh-CN">KFC：官方门店列表（kfc-suisse.ch），2026 年 11 月；苏黎世的 KFC 在机场。Apple Store：Apple 官方。星巴克和麦当劳：OpenStreetMap，为约数。位置为近似。</span>
   </figcaption>
 </figure>
+<script type="application/json" id="store-data">{"kfc": [[47.553, 7.588], [46.948, 7.437], [47.445, 7.737], [46.857, 9.512], [46.27, 6.946], [46.214, 7.311], [47.081, 8.336], [46.21, 6.144], [46.184, 6.135], [47.217, 7.79], [46.521, 6.63], [45.862, 8.99], [47.313, 7.919], [46.191, 6.118], [47.011, 7.493], [47.39, 8.68], [47.451, 8.562]], "apple": [[47.373, 8.539, "Zurich"], [47.408, 8.598, "Wallisellen"], [46.203, 6.15, "Geneva"], [47.557, 7.59, "Basel"]], "starbucks": [[47.374, 8.539], [47.366, 8.547], [46.947, 7.438], [46.949, 7.444], [47.365, 8.532], [47.377, 8.544], [47.426, 9.376], [46.462, 6.843], [47.173, 8.517], [46.805, 7.155], [47.38, 8.537], [46.52, 6.633], [46.206, 6.145], [47.368, 8.545], [47.377, 8.54], [46.523, 6.63], [46.209, 6.144], [46.198, 6.143], [46.202, 6.154], [47.052, 8.307], [47.05, 8.309], [47.227, 8.818], [47.408, 8.595], [47.452, 8.561], [47.358, 8.522], [47.477, 8.308], [47.378, 8.535], [47.572, 7.58], [47.297, 8.563], [46.517, 6.63], [46.211, 6.143], [47.373, 8.53], [47.392, 8.046], [47.373, 8.538], [46.803, 7.151], [47.555, 7.591], [46.754, 7.63], [46.203, 6.15], [47.423, 8.37], [47.379, 8.54], [47.367, 8.549], [47.451, 8.563], [47.561, 7.593], [47.451, 8.561], [47.424, 9.37], [47.5, 8.728], [46.965, 9.553], [46.853, 9.53], [46.23, 6.107], [47.411, 8.544], [46.78, 6.639], [46.949, 7.44], [47.173, 8.515], [47.5, 8.724]], "cities": [{"name": "Basel", "lat": 47.557, "lon": 7.59, "all4": true}, {"name": "Zurich", "lat": 47.376, "lon": 8.541, "all4": true}, {"name": "Geneva", "lat": 46.204, "lon": 6.143, "all4": true}, {"name": "Lausanne", "lat": 46.52, "lon": 6.63, "all4": false}, {"name": "Bern", "lat": 46.948, "lon": 7.447, "all4": false}, {"name": "Lugano", "lat": 46.005, "lon": 8.952, "all4": false}]}</script>
 
 <p class="refrain" lang="en">Because we have great Basel.</p>
 <p class="refrain" lang="zh-CN">因为我们有伟大的巴塞尔。</p>
@@ -388,6 +385,34 @@ hide_title: true
   <figcaption>
     <span lang="en">City vacancy rates on 1 June 2026 (Basel, Geneva, Zurich). No 2026 city figure was published for Lausanne, so its 2024 rate is shown. "1 in N" = 1 ÷ vacancy rate.</span>
     <span lang="zh-CN">城市空置率，2026 年 6 月 1 日（巴塞尔、日内瓦、苏黎世）。洛桑没有公布 2026 年的城市数据，因此用 2024 年的数值。"1 in N" = 1 ÷ 空置率。</span>
+  </figcaption>
+</figure>
+
+
+<div lang="en">
+<p>And Basel city is only part of the picture. Many people who work in Basel live in Basel-Landschaft, Germany or France and commute 7 to 20 minutes: Saint-Louis is 7 minutes from Basel SBB by train, Liestal 10, Weil am Rhein 14 and Lörrach 20. Basel-Landschaft costs about the same as the city, but across the border a three-room flat costs roughly half as much as one in Zurich.</p>
+</div>
+<div lang="zh-CN">
+<p>而且巴塞尔市只是一部分。很多在巴塞尔工作的人住在巴塞尔乡村州、德国或法国，通勤只要 7 到 20 分钟：从 Saint-Louis 坐火车到 Basel SBB 只要 7 分钟，Liestal 10 分钟，Weil am Rhein 14 分钟，Lörrach 20 分钟。乡村州的租金和市区差不多，但过了边境，一套三室公寓的租金大约只有苏黎世的一半。</p>
+</div>
+
+<figure class="figure" aria-label="Rent for a three-room flat around Basel">
+  <div class="figure-frame">
+    <h3>Half the rent of Zurich, 7 to 20 minutes away</h3>
+    <p class="figure-sub">Monthly rent for a 3-room flat (about 70 m²) · CHF · train time to Basel SBB</p>
+    <div class="hbar">
+      <div class="hbar-row bad"><span class="hbar-name">Zurich city <small>for comparison</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:97.8%"></span></span><span class="hbar-val">1,761</span></div>
+      <div class="hbar-row"><span class="hbar-name">Basel-Landschaft <small>Liestal · 10 min</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:83.8%"></span></span><span class="hbar-val">≈ 1,500</span></div>
+      <div class="hbar-row"><span class="hbar-name">Basel city <small>in town</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:78.4%"></span></span><span class="hbar-val">1,411</span></div>
+      <div class="hbar-row hot"><span class="hbar-name">Weil am Rhein, DE <small>14 min</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:51.8%"></span></span><span class="hbar-val">≈ 930</span></div>
+      <div class="hbar-row hot"><span class="hbar-name">Lörrach, DE <small>20 min</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:51%"></span></span><span class="hbar-val">≈ 920</span></div>
+      <div class="hbar-row hot"><span class="hbar-name">Saint-Louis, FR <small>7 min · ≈ 790–990</small></span><span class="hbar-track"><span class="hbar-fill" style="--v:49.3%"></span></span><span class="hbar-val">≈ 890</span></div>
+    </div>
+    <p class="figure-punch">Seven minutes from Basel SBB, a 3-room flat costs about half of what it does in Zurich.</p>
+  </div>
+  <figcaption>
+    <span lang="en">Swiss figures: Federal Statistical Office average rents of existing tenancies (Basel and Zurich city 2022–2024; Basel-Landschaft 2022, 3–4 rooms). German and French figures: asking rents from rental portals in 2026 (about €14/m² in Lörrach and Weil, €12–15/m² in Saint-Louis), times 70 m², at about CHF 0.94 per euro. Asking rents are usually higher than existing ones, so the cross-border savings are if anything understated. Living abroad comes with its own tax and health-insurance rules.</span>
+    <span lang="zh-CN">瑞士数据：联邦统计局在租合同平均租金（巴塞尔市、苏黎世市为 2022–2024 年；巴塞尔乡村州为 2022 年 3–4 室）。德法数据：2026 年租房网站上的挂牌租金（Lörrach、Weil 约每平米 €14，Saint-Louis 约 €12–15），按 70 平米、1 欧元约 0.94 瑞郎换算。挂牌价通常高于在租合同租金，所以跨境省下的钱只会被低估。住在国外另有税务和医保规定。</span>
   </figcaption>
 </figure>
 
@@ -838,7 +863,11 @@ hide_title: true
 <a href="https://www.ter.sncf.com/grand-est/trajet-bale-mulhouse" target="_blank" rel="noopener">TER Grand Est · Basel → Mulhouse</a>
 <a href="https://www.trenord.it/en/routes-and-timetables/journey/our-lines/locarno-lugano-chiasso-milano-centrale/?code=RE_80" target="_blank" rel="noopener">Trenord · RE80 Chiasso → Milano Centrale</a>
 <a href="https://www.e656.net/orario/treno/41.html" target="_blank" rel="noopener">e656 · EuroCity timetables via the Simplon</a>
-<a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap · store counts</a>
+<a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap · Starbucks and McDonald's counts</a>
+<a href="https://www.kfc-suisse.ch/restaurants" target="_blank" rel="noopener">KFC Suisse · restaurant list</a>
+<a href="https://www.ohne-makler.net/mietspiegel/baden-wurttemberg/lorrach/" target="_blank" rel="noopener">Rents · Lörrach</a>
+<a href="https://www.ohne-makler.net/mietspiegel/baden-wurttemberg/weil-rhein/" target="_blank" rel="noopener">Rents · Weil am Rhein</a>
+<a href="https://habity.fr/ville/saint-louis-68/immobilier" target="_blank" rel="noopener">Rents · Saint-Louis</a>
 <a href="https://commons.wikimedia.org/wiki/File:Basel_Rathaus_2014.jpg" target="_blank" rel="noopener">Photo · Basel Rathaus (Michał Rawlik, CC BY-SA 4.0)</a>
 <a href="https://commons.wikimedia.org/wiki/File:Riverfront_of_Basel_Wettstein_with_Roche_Towers_on_a_winter_morning.jpg" target="_blank" rel="noopener">Photo · Roche Towers on a winter morning (Paradise Chronicle, CC BY-SA 4.0)</a>
 </div>
