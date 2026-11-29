@@ -286,3 +286,7 @@ html[data-lang="zh-CN"] .basel [lang="zh-CN"] { display: revert; }
   .vs { grid-template-columns: 1fr; }
 }
 .milan-dots { display: block; width: 100%; height: auto; margin: 4px 0 6px; font-family: Inter, Arial, sans-serif; }
+
+.dest-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.dest-chips span { padding: 4px 10px; border: 1px solid #f0d08a; border-radius: 999px; background: #fff8e6; color: #7a5304; font-size: 0.8rem; font-weight: 700; }
+.dest-chips small { color: #a37c2c; font-weight: 500; }

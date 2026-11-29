@@ -437,17 +437,20 @@
       });
       var labels = g.append("g").attr("font-family", "Inter, Arial, sans-serif");
       special.forEach(function (r) {
-        var col = "#b97f0a";
         var p = proj([r.lon, r.lat]);
-        labels.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", r.kef ? 7 : 5.5).attr("fill", "#e0a019").attr("stroke", "#fff").attr("stroke-width", 2);
-        // Hand-placed offsets so the Romanian cluster stays readable: [dx, dy].
-        var off = { "Bratislava": [-4, -10], "Timișoara": [-6, 20], "Sibiu": [0, 22, "middle"], "Târgu Mureș": [-4, -11], "Iași": [9, 4],
-                    "Bucharest–Băneasa": [9, 6], "Rimini": [9, 4], "Oran": [-9, 4], "Constantine": [9, 4] }[r.n] || [9, 4];
-        if (r.kef) off = [9, 4];
-        labels.append("text").attr("x", p[0] + off[0]).attr("y", p[1] + off[1]).attr("text-anchor", off[2] || (off[0] < 0 ? "end" : "start"))
-          .attr("font-size", r.kef ? 17 : 14).attr("font-weight", 800).attr("fill", col)
+        labels.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", r.kef ? 7 : 5).attr("fill", "#e0a019").attr("stroke", "#fff").attr("stroke-width", 2);
+      });
+      // Label a selection of the gold destinations; the full list is printed under the map.
+      special.forEach(function (r) {
+        if (!r.lbl) return;
+        var p = proj([r.lon, r.lat]);
+        var off = { "Vienna": [8, -8], "Warsaw–Chopin": [8, -6], "Wrocław": [-8, -8], "Zagreb": [-8, 14], "Sofia": [9, 5],
+                    "Skiathos": [9, 12], "Bucharest–Băneasa": [9, 6], "Montpellier": [-9, 12], "Biarritz": [-9, 5], "Dublin": [-9, 5] }[r.n] || [9, 5];
+        var name = r.kef ? "Reykjavík · easyJet" : r.n.replace("–Chopin", "").replace("–Băneasa", "");
+        labels.append("text").attr("x", p[0] + off[0]).attr("y", p[1] + off[1]).attr("text-anchor", off[0] < 0 ? "end" : "start")
+          .attr("font-size", r.kef ? 17 : 13.5).attr("font-weight", 800).attr("fill", "#a66f05")
           .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 4).attr("stroke-linejoin", "round")
-          .text(r.kef ? "Reykjavík · easyJet" : r.n);
+          .text(name);
       });
       var b = proj(BSL);
       labels.append("circle").attr("cx", b[0]).attr("cy", b[1]).attr("r", 9).attr("fill", "#d52b1e").attr("stroke", "#fff").attr("stroke-width", 3);
